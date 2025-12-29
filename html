@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us | Akanis Tech Consulting</title>
+  <style>
+    :root{
+      --bg:#0b0f14;
+      --card:#111823;
+      --muted:#8ea0b5;
+      --text:#eaf0f7;
+      --line:rgba(255,255,255,.08);
+      --accent:#20c997; /* change to match your brand green */
+      --accent2:#2dd4bf;
+      --shadow: 0 18px 60px rgba(0,0,0,.45);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box;}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background: radial-gradient(1200px 700px at 10% 0%, rgba(32,201,151,.18), transparent 60%),
+                  radial-gradient(900px 600px at 90% 10%, rgba(45,212,191,.12), transparent 55%),
+                  var(--bg);
+      color: var(--text);
+      line-height:1.45;
+    }
+    a{color:inherit; text-decoration:none;}
+    .wrap{
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 44px 18px 72px;
+    }
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom: 26px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      font-weight:700;
+      letter-spacing:.2px;
+    }
+    .brand-badge{
+      width:36px; height:36px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(32,201,151,.25), rgba(45,212,191,.12));
+      border: 1px solid var(--line);
+      display:grid; place-items:center;
+      box-shadow: var(--shadow);
+    }
+    .nav{
+      display:flex; gap:14px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .nav a:hover{color: var(--text);}
+    .hero{
+      display:grid;
+      gap: 10px;
+      margin: 18px 0 26px;
+    }
+    .eyebrow{
+      color: var(--accent2);
+      font-weight:600;
+      letter-spacing:.18em;
+      text-transform:uppercase;
+      font-size:12px;
+    }
+    h1{
+      margin:0;
+      font-size: clamp(28px, 3.6vw, 44px);
+      letter-spacing:-.02em;
+    }
+    .sub{
+      margin: 0;
+      color: var(--muted);
+      max-width: 70ch;
+      font-size: 16px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1.25fr .85fr;
+      gap: 18px;
+      margin-top: 18px;
+    }
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .card-hd{
+      padding: 18px 18px 0;
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap: 12px;
+    }
+    .card-title{
+      margin:0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .card-desc{
+      margin:6px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .card-bd{
+      padding: 18px;
+    }
+
+    form{
+      display:grid;
+      gap: 12px;
+    }
+    .row{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    label{
+      display:grid;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    input, select, textarea{
+      width:100%;
+      padding: 12px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(10,14,20,.55);
+      color: var(--text);
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus{
+      border-color: rgba(32,201,151,.55);
+      box-shadow: 0 0 0 4px rgba(32,201,151,.12);
+    }
+    textarea{min-height: 140px; resize: vertical;}
+    .hint{
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: -4px;
+    }
+    .actions{
+      display:flex;
+      gap: 10px;
+      align-items:center;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+      color: var(--text);
+      cursor:pointer;
+      font-weight: 650;
+    }
+    .btn-primary{
+      border: 1px solid rgba(32,201,151,.45);
+      background: linear-gradient(135deg, rgba(32,201,151,.22), rgba(45,212,191,.10));
+    }
+    .btn:hover{transform: translateY(-1px);}
+    .fineprint{
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .info{
+      display:grid;
+      gap: 12px;
+    }
+    .info-block{
+      padding: 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(10,14,20,.45);
+    }
+    .info-k{
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing:.12em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .info-v{
+      font-size: 14px;
+    }
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .footer{
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 12px;
+      display:flex;
+      justify-content:space-between;
+      gap: 12px;
+      flex-wrap:wrap;
+    }
+
+    @media (max-width: 920px){
+      .grid{grid-template-columns: 1fr;}
+      .row{grid-template-columns: 1fr;}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-badge">A</div>
+        <div>
+          Akanis Tech Consulting<br />
+          <span style="color:var(--muted); font-weight:500; font-size:12px;">Context-aware digital solutions</span>
+        </div>
+      </div>
+      <div class="nav">
+        <a href="#">Services</a>
+        <a href="#">About</a>
+        <a href="#" style="color:var(--text);">Contact</a>
+      </div>
+    </div>
+
+    <div class="hero">
+      <div class="eyebrow">Contact</div>
+      <h1>Let’s build something that works in the real world.</h1>
+      <p class="sub">
+        Tell us what you’re trying to achieve. We’ll respond with the next steps, timeline options, and the best way to move forward.
+      </p>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:6px;">
+        <span class="pill">Japan · Gabon · International</span>
+        <span class="pill">AI Systems · Web Platforms · Digital Transformation</span>
+        <span class="pill">Response target: 48 business hours</span>
+      </div>
+    </div>
+
+    <div class="grid">
+      <!-- FORM CARD -->
+      <div class="card">
+        <div class="card-hd">
+          <div>
+            <p class="card-title">Send an inquiry</p>
+            <p class="card-desc">For consulting, partnerships, implementation, or technical discussions.</p>
+          </div>
+        </div>
+
+        <div class="card-bd">
+          <form action="#" method="POST">
+            <div class="row">
+              <label>
+                Full name
+                <input type="text" name="name" placeholder="Your name" required />
+              </label>
+              <label>
+                Email
+                <input type="email" name="email" placeholder="name@company.com" required />
+              </label>
+            </div>
+
+            <div class="row">
+              <label>
+                Company / Organization
+                <input type="text" name="company" placeholder="Optional" />
+              </label>
+              <label>
+                Region / Country
+                <input type="text" name="region" placeholder="e.g., Gabon, Japan, Canada" />
+              </label>
+            </div>
+
+            <label>
+              What can we help with?
+              <select name="topic" required>
+                <option value="" selected disabled>Select a topic</option>
+                <option>AI systems & monitoring</option>
+                <option>Digital transformation / IT strategy</option>
+                <option>Web platform development</option>
+                <option>System integration & architecture</option>
+                <option>Partnership / distribution</option>
+                <option>Other</option>
+              </select>
+            </label>
+
+            <label>
+              Message
+              <textarea name="message" placeholder="Briefly describe your needs, constraints, and timeline." required></textarea>
+            </label>
+            <div class="hint">Tip: Include goals, deadlines, budget range (if available), and existing systems.</div>
+
+            <div class="actions">
+              <button class="btn btn-primary" type="submit">Submit message</button>
+              <button class="btn" type="reset">Clear</button>
+              <span class="fineprint">By submitting, you agree to be contacted about your inquiry.</span>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- INFO CARD -->
+      <div class="card">
+        <div class="card-hd">
+          <div>
+            <p class="card-title">Contact details</p>
+            <p class="card-desc">Prefer email? Want to propose a partnership?</p>
+          </div>
+        </div>
+
+        <div class="card-bd">
+          <div class="info">
+            <div class="info-block">
+              <div class="info-k">Email</div>
+              <div class="info-v"><strong>contact@akanistech.com</strong></div>
+              <div class="hint">Use info@ if you prefer a general address.</div>
+            </div>
+
+            <div class="info-block">
+              <div class="info-k">Operating regions</div>
+              <div class="info-v">Japan · Gabon · International (remote + on-site by appointment)</div>
+            </div>
+
+            <div class="info-block">
+              <div class="info-k">Business hours</div>
+              <div class="info-v">Mon–Fri, 9:00–17:00 (JST) · Meetings by appointment</div>
+            </div>
+
+            <div class="info-block">
+              <div class="info-k">LinkedIn</div>
+              <div class="info-v">Add your company page link here</div>
+              <div class="hint">This boosts credibility fast for institutions.</div>
+            </div>
+
+            <div class="info-block">
+              <div class="info-k">Address</div>
+              <div class="info-v">Add only if you have an office address (optional)</div>
+              <div class="hint">Avoid personal home address early on.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div>© <span id="y"></span> Akanis Tech Consulting. All rights reserved.</div>
+      <div><a href="#">Privacy</a> · <a href="#">Terms</a></div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("y").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
